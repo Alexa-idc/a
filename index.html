@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio - Platform Engineer · DevOps · Bare Metal & Virtualized Infrastructure</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-content">
+    <span class="portfolio-badge">Technical Infrastructure Portfolio</span>
+    <h1>Alexandra Leandres</h1>
+    <p class="subtitle">
+      Platform Engineer | Infrastructure & Cloud
+    </p>
+    <p class="contact">
+      <b>E-mail:</b> contato@alexandraidc.com | <b>LinkedIn:</b> <a href="https://www.linkedin.com/in/alexandra-fogaça-5a2b8735a" target="_blank">
+        linkedin.com/in/alexandra-fogaça
+      </a>
+    </p>
+  </div>
+  <div class="header-badges">
+    <img src="graduacao.png" alt="Graduação">
+    <img src="mba.png" alt="MBA">
+  </div>
+</header>
+
+<!-- BARE METAL -->
+<section class="baremetal">
+  <div class="baremetal-title">
+  DEDICATED BARE METAL — OVH DATACENTER
+  <span class="baremetal-sub">
+    VMware ESXi Hypervisor
+  </span>
+</div>
+  <div class="baremetal-box">
+    <span class="bm-led"></span>
+    <span class="bm-led"></span>
+    <span class="bm-led"></span>
+    <span class="bm-led"></span>
+    <span class="bm-led"></span>
+  </div>
+</section>
+
+<!-- DESCRIÇÃO -->
+<section class="flow-description">
+  Se esta página está acessível, a requisição percorreu todas as camadas abaixo,
+  desde a borda até os serviços internos.<br>
+  Infraestrutura real hospedada em servidor dedicado bare metal na OVH, segmentada e protegida por múltiplas camadas de segurança.
+</section>
+
+<!-- DIAGRAMA -->
+<section class="infra-diagram">
+
+  <div class="node user">
+    <h4>USUÁRIO</h4>
+    <span class="tag neutral">Internet</span>
+  </div>
+
+  <div class="arrow"></div>
+
+  <div class="node cloudflare">
+    <h4>Cloudflare</h4>
+    <span class="tag edge">Proteção de Borda</span>
+    <span class="tag edge">WAF</span>
+    <span class="tag edge">Anti-DDoS</span>
+    <span class="tag edge">TLS</span>
+  </div>
+
+  <div class="arrow"></div>
+
+  <div class="node firewall">
+    <h4>pfSense</h4>
+    <span class="tag firewall-tag">IP Público</span>
+    <span class="tag firewall-tag">Firewall Statefull</span>
+    <span class="tag firewall-tag">NAT / Port Forward</span>
+    <span class="tag firewall-tag">VPN</span>
+  </div>
+
+  <div class="arrow"></div>
+
+  <div class="node server">
+    <h4>VM-WEB01</h4>
+    <span class="tag server-tag">Nginx</span>
+    <span class="tag server-tag">IP Privado (LAN)</span>
+    <span class="tag server-tag">Acesso via NAT</span>
+    <span class="tag server-tag">Headers Hardening</span>
+	<span class="tag server-tag">Ubuntu LTS</span>
+  </div>
+
+  <div class="arrow"></div>
+
+  <div class="node db">
+    <h4>VM-DB01</h4>
+    <span class="tag db-tag">MySQL</span>
+    <span class="tag db-tag">Rede Isolada</span>
+    <span class="tag db-tag">Allowlist</span>
+    <span class="tag db-tag">Acesso via VPN</span>
+	<span class="tag db-tag">Ubuntu LTS</span>
+  </div>
+
+</section>
+
+<!-- MONITORAMENTO -->
+<section class="monitoring">
+  <div class="node monitoring-node">
+    <h4>MONITORAMENTO</h4>
+    <span class="tag monitor-tag">Zabbix</span>
+    <span class="tag monitor-tag">Rede Interna</span>
+	<span class="tag monitor-tag">Acesso via VPN</span>
+	<span class="tag monitor-tag">Ubuntu LTS</span>
+  </div>
+</section>
+<!-- LINK PARA EVIDÊNCIAS -->
+<section class="evidence-link">
+  <a href="evidencias.html">
+    Ver evidências técnicas verificáveis →
+  </a>
+</section>
+
+<!-- ARQUITETURA -->
+<section class="architecture">
+  <h3>Arquitetura e Decisões Técnicas</h3>
+  <ul>
+    <li>Infraestrutura executada em servidor bare metal com virtualização VMware ESXi.</li>
+    <li>Apenas o firewall perimetral possui IP público exposto.</li>
+    <li>Serviços operam em rede privada, sem acesso direto externo.</li>
+    <li>Publicação do site realizada via NAT controlado no pfSense.</li>
+    <li>Banco de dados isolado, aceitando conexões apenas da VM Web.</li>
+    <li>Administração e manutenção do banco realizadas exclusivamente via VPN.</li>
+    <li>Arquitetura baseada em defesa em camadas e redução de superfície de ataque.</li>
+	<li>Monitoramento isolado, acessando apenas via VPN.</li>
+  </ul>
+</section>
+
+<!-- AMBIENTE REAL -->
+<section class="production">
+  <h3>Ambiente Real em Produção</h3>
+  <p>
+    Este ambiente não é conceitual. Trata-se de uma infraestrutura real,
+    operacional e monitorada, executada em servidor dedicado.
+  </p>
+  <p>
+    Cada componente apresentado reflete regras reais de firewall,
+    segmentação de rede, controle de acesso e monitoramento contínuo.
+  </p>
+</section>
+</body>
+</html>
